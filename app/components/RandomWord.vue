@@ -73,18 +73,18 @@ function setActive(e) {
   activeWord.value = e;
   higlightedWord.value = e;
 }
+
+function openSearch() {
+  window.location.href = `https://www.google.com/search?q=${encodeURIComponent(activeWord.value)}`;
+}
 </script>
 
 <template>
   <div class="main-word__container">
     <div class="main-word">
       <div class="active-word__ui">
-        <a
-          :href="`https://www.google.com/search?q=${activeWord}`"
-          target="_blank"
-        >
-          <button>?</button>
-        </a>
+        <button @click="openSearch">?</button>
+
         <img
           src="/assets/ui/heart-icon.png"
           alt=""
