@@ -1,0 +1,4 @@
+<template>
+  <DrawerNotesTop />
+  <RandomWord />
+</template>
