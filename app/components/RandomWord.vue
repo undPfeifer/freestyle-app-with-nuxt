@@ -37,6 +37,8 @@ const wordHistory = ref([]);
 const fiveSyllableList = ref([]);
 const activeWord = ref("");
 
+const syllableCount = ref("5");
+
 const higlightedWord = ref("");
 
 const titleRef = ref(null);
@@ -74,14 +76,25 @@ function setActive(e) {
 </script>
 
 <template>
-  <div class="main-word">
-    <img
-      src="/assets/ui/heart-icon.png"
-      alt=""
-      @click="addFavoriteWord(activeWord)"
-      class="button__favorite"
-    />
-    <h1 ref="titleRef">{{ activeWord }}</h1>
+  <div class="main-word__container">
+    <div class="main-word">
+      <div class="active-word__ui">
+        <a
+          :href="`https://www.google.com/search?q=${activeWord}`"
+          target="_blank"
+        >
+          <button>?</button>
+        </a>
+        <img
+          src="/assets/ui/heart-icon.png"
+          alt=""
+          @click="addFavoriteWord(activeWord)"
+          class="button__favorite"
+        />
+      </div>
+
+      <h1 ref="titleRef">{{ activeWord }}</h1>
+    </div>
   </div>
 
   <div class="randomword-history-container">
@@ -94,19 +107,101 @@ function setActive(e) {
       {{ word }}
     </h3>
   </div>
-
-  <button @click="getRandomWord">new</button>
+  <section class="bottom-ui">
+    <div class="get-new-word__container">
+      <button @click="getRandomWord">
+        <img src="/assets/ui/Quasimoto.png" alt="" />
+      </button>
+    </div>
+    <div class="syllable-ui__container">
+      <button><img src="/assets/ui/icon-minus.svg" alt="" /></button>
+      <button class="syllable-count">{{ syllableCount }}</button>
+      <button><img src="/assets/ui/icon-plus.svg" alt="" /></button>
+    </div>
+  </section>
 </template>
 
 <style scoped>
-.main-word {
-  padding: 80px 0px 30px 0px;
+* {
 }
 
-h1 {
-  color: white;
-  font-size: 3rem;
-  height: 70px;
+.bottom-ui {
+}
+
+.get-new-word__container {
+  width: 100%;
+  padding: 0px 0px;
+
+  display: flex;
+  justify-content: center;
+
+  button {
+    font-size: 20px;
+    background-color: transparent;
+    border: none;
+    &:hover {
+      transform: scale(1.05);
+    }
+    &:active {
+      transform: scale(1);
+    }
+    img {
+      height: 160px;
+    }
+  }
+}
+
+.syllable-ui__container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 2.5rem;
+
+  button {
+    width: 62px;
+    height: 62px;
+    background-color: black;
+    border-radius: 20px;
+    border: 1px solid var(--border-color-dark);
+    position: relative;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+
+    img {
+    }
+  }
+  .syllable-count {
+    background-color: transparent;
+    border: 1px solid white;
+    border-radius: 1000px;
+    font-size: 20px;
+    font-weight: 100;
+  }
+}
+
+.main-word {
+  padding: 30px 0px 30px 0px;
+  max-width: 80vw;
+  margin: auto;
+  inset: 1;
+  position: relative;
+  height: 200px;
+
+  h1 {
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    z-index: 0;
+    bottom: 30px;
+    padding-top: 2rem;
+    color: white;
+    font-size: 3rem;
+  }
 }
 
 .randomword-history-container {
@@ -115,8 +210,8 @@ h1 {
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
-  padding: 1rem 0rem;
-  height: 25vh;
+  padding: 0rem 0rem;
+  height: 130px;
   overflow: scroll;
 
   h3 {
@@ -134,14 +229,51 @@ h1 {
   }
 }
 
-.button__favorite {
-  cursor: pointer;
+.active-word__ui {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: absolute;
+  right: 0px;
+  gap: 0.5rem;
 
-  &:hover {
-    transform: scale(1.05);
+  .button__favorite {
+    cursor: pointer;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+    &:active {
+      transform: scale(1);
+    }
   }
-  &:active {
-    transform: scale(1);
+
+  button {
+    all: unset;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border-radius: 20px;
+    border: 1px solid white;
+    height: 3rem;
+    width: 3rem;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+    &:active {
+      transform: scale(1);
+    }
+    a {
+      all: unset;
+      text-decoration: none;
+    }
   }
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
 }
 </style>

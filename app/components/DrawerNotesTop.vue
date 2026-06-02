@@ -42,7 +42,7 @@ onMounted(() => {
 
   let isDragging = false;
   let mousePositionYStart;
-  const maxHeight = window.innerHeight * 0.8;
+  const maxHeight = window.innerHeight * 0.9;
 
   drawerHead.addEventListener("mousedown", (e) => {
     isDragging = true;
@@ -51,7 +51,7 @@ onMounted(() => {
 
   document.body.addEventListener("mousemove", (e) => {
     if (!isDragging) return;
-    const maxHeight = window.innerHeight * 0.8;
+    const maxHeight = window.innerHeight * 0.9;
     const mousePositionYProgress = e.clientY - mousePositionYStart;
     let newHeight = mousePositionYStart + mousePositionYProgress;
     newHeight = Math.min(newHeight, maxHeight);
@@ -100,12 +100,12 @@ onMounted(() => {
 <style scoped>
 @layer component-drawer-head {
   .drawer-head-wrapper {
-    position: relative;
     padding: 0px;
     position: fixed;
     top: 0px;
     left: 0px;
     width: 100%;
+    z-index: 100;
   }
 
   .drawer-head-grabbler {
@@ -135,7 +135,6 @@ onMounted(() => {
     height: 0px;
     width: 100%;
     cursor: pointer;
-
     overflow: hidden;
 
     border-radius: 0px 0px var(--border-radius-medium)
